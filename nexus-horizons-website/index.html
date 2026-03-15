@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>NexusHorizons | Professional Podcast Producer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#9f1fef",
+              "accent": "#facc15",
+              "background-light": "#fdfcff",
+              "background-dark": "#0a050d",
+              "glass": "rgba(255, 255, 255, 0.03)",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-dark text-slate-100 selection:bg-primary/30;
+            }
+        }
+        .gradient-mesh {
+            background-color: #0a050d;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(159, 31, 239, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(250, 204, 21, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(159, 31, 239, 0.1) 0px, transparent 50%);
+        }
+        .glass-panel {
+            @apply bg-white/5 backdrop-blur-xl border border-white/10;
+        }
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 40px;
+        }
+        .wave-bar {
+            width: 3px;
+            background: theme('colors.primary');
+            border-radius: 2px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { height: 10px; opacity: 0.5; }
+            50% { height: 30px; opacity: 1; }
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="font-display antialiased gradient-mesh min-h-screen">
+    
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 border-b border-white/5 bg-background-dark/60 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="size-10 bg-gradient-to-br from-primary to-primary/50 rounded-lg flex items-center justify-center shadow-lg shadow-primary/20 relative overflow-hidden border border-white/10">
+                        <svg class="w-6 h-6 text-white relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-accent/20 blur-md"></div>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">Nexus<span class="text-primary/80">Horizons</span></span>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#contact" class="bg-white text-black px-6 py-2.5 rounded-full font-bold text-sm hover:bg-accent transition-all hidden sm:block">Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative pt-12 pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col items-center text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8">
+                    <span class="flex h-2 w-2 rounded-full bg-primary animate-bounce"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300">Riverside.fm Specialist</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tighter mb-8 max-w-4xl">
+                    Professional <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-accent">Podcast</span> Producer
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 max-w-2xl leading-relaxed mb-10 font-light">
+                    Clean edits. Fast delivery. I help podcasters sound and look professional without the stress of editing.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="bg-primary text-white px-10 py-5 rounded-full font-bold text-lg hover:shadow-[0_0_40px_rgba(159,31,239,0.4)] transition-all text-center">
+                        Claim Free Trial Episode
+                    </a>
+                    <a href="#portfolio" class="glass-panel text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/10 transition-all text-center">
+                        View My Work
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sound Wave Animation Box -->
+            <div class="relative max-w-5xl mx-auto px-4 md:px-8">
+                <div class="aspect-[4/3] sm:aspect-video md:aspect-[21/9] rounded-3xl glass-panel relative overflow-hidden flex items-center justify-center group">
+                    <div class="absolute inset-0 flex items-center justify-around px-4 md:px-12 opacity-30">
+                        <div class="sound-wave"><div class="wave-bar" style="animation-delay: 0.1s"></div><div class="wave-bar" style="animation-delay: 0.3s"></div><div class="wave-bar" style="animation-delay: 0.2s"></div><div class="wave-bar" style="animation-delay: 0.5s"></div><div class="wave-bar" style="animation-delay: 0.4s"></div></div>
+                        <div class="sound-wave"><div class="wave-bar" style="animation-delay: 0.6s"></div><div class="wave-bar" style="animation-delay: 0.2s"></div><div class="wave-bar" style="animation-delay: 0.8s"></div><div class="wave-bar" style="animation-delay: 0.1s"></div><div class="wave-bar" style="animation-delay: 0.3s"></div></div>
+                        <div class="sound-wave hidden md:flex"><div class="wave-bar" style="animation-delay: 0.4s"></div><div class="wave-bar" style="animation-delay: 0.7s"></div><div class="wave-bar" style="animation-delay: 0.2s"></div><div class="wave-bar" style="animation-delay: 0.5s"></div><div class="wave-bar" style="animation-delay: 0.9s"></div></div>
+                        <div class="sound-wave hidden md:flex"><div class="wave-bar" style="animation-delay: 0.2s"></div><div class="wave-bar" style="animation-delay: 0.5s"></div><div class="wave-bar" style="animation-delay: 0.1s"></div><div class="wave-bar" style="animation-delay: 0.8s"></div><div class="wave-bar" style="animation-delay: 0.3s"></div></div>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-4 md:gap-6 scale-90 sm:scale-100">
+                        <div id="play-btn" class="size-16 md:size-20 rounded-full bg-white/10 flex items-center justify-center border border-white/20 hover:scale-105 transition-transform cursor-pointer shadow-[0_0_30px_rgba(159,31,239,0.2)]">
+                            <span id="play-icon" class="material-symbols-outlined text-white text-3xl md:text-4xl">play_arrow</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 md:gap-3 text-center">
+                            <div class="text-xs md:text-base tracking-[0.4em] uppercase text-primary font-bold">Audio Sync Active</div>
+                            <p class="text-base md:text-xl text-slate-300 font-medium">Click play to experience HD WAV audio</p>
+                        </div>
+                        <audio id="sync-audio" preload="none">
+                            <source src="audio-sync.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="bg-accent text-black py-4 text-center font-bold tracking-wide px-4">
+        🎙️ FREE TRIAL — I'll edit your first 30-minute episode FREE. Delivered in 24 hours. No strings attached.
+    </div>
+
+    <!-- Deliverables -->
+    <section class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4">Comprehensive Service</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">What I Deliver Per Episode</h3>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">cut</span>
+                    <h4 class="text-sm font-bold">Video Editing</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">graphic_eq</span>
+                    <h4 class="text-sm font-bold">Audio Cleanup</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">noise_aware</span>
+                    <h4 class="text-sm font-bold">Noise Removal</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">record_voice_over</span>
+                    <h4 class="text-sm font-bold">Filler Word Removal</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">key</span>
+                    <h4 class="text-sm font-bold">Keywords</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">summarize</span>
+                    <h4 class="text-sm font-bold">Episode Summary</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">lightbulb</span>
+                    <h4 class="text-sm font-bold">Key Takeaways</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">share</span>
+                    <h4 class="text-sm font-bold">Social Media Titles</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">article</span>
+                    <h4 class="text-sm font-bold">Blog Post Draft</h4>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3">image</span>
+                    <h4 class="text-sm font-bold">Thumbnail Design</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-24 bg-white/[0.02]" id="services">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold tracking-tight mb-4 text-white">Pricing & Packages</h2>
+                <p class="text-slate-400 font-light">Simple, transparent pricing for professional results.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-3xl flex flex-col">
+                    <div class="mb-8">
+                        <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">Per Episode</h4>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-white">$150</span>
+                            <span class="text-slate-500 text-sm">/ep</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-300">
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Pay as you go</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Best for occasional episodes</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Full deliverables included</li>
+                    </ul>
+                    <a href="https://www.paypal.com/ncp/payment/3U7N3VLKVKNY8" target="_blank" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-all text-center block">Get Started</a>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-3xl flex flex-col">
+                    <div class="mb-8">
+                        <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">Weekly Package</h4>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-white">$300</span>
+                            <span class="text-slate-500 text-sm">/wk</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-300">
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> 2 episodes per week</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Best for consistent schedules</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check</span> Priority turnaround</li>
+                    </ul>
+                    <a href="https://www.paypal.com/ncp/payment/PNKTMHBYAQ8ZN" target="_blank" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-all text-center block">Get Started</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative bg-gradient-to-b from-primary/20 to-transparent border border-primary/30 p-8 rounded-3xl flex flex-col shadow-2xl shadow-primary/10 transform md:-translate-y-4">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[9px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Most Popular</div>
+                    <div class="mb-8">
+                        <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">Monthly Retainer</h4>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-white">$950</span>
+                            <span class="text-slate-400 text-sm">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-300">
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> 8 episodes/month</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Save $250 vs per episode</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Best for serious podcasters</li>
+                    </ul>
+                    <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-7TB28326NH9033815NGYDD3I" target="_blank" class="w-full py-3 rounded-full bg-white text-black font-bold hover:bg-accent transition-all text-center block">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Policies -->
+    <section class="py-24 border-t border-white/5" id="about">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- About -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">About Me</h2>
+                    <div class="glass-panel p-8 rounded-3xl space-y-4">
+                        <p class="text-slate-300 leading-relaxed">
+                            I'm a self-taught podcast producer with 3 years of hands-on experience, and I got into this work for one simple reason — I couldn't find an editor who could match the style and vision I had for my own content. So instead of settling, I picked up the software myself and learned how to do it the right way.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            What started as solving my own problem quickly became a craft I'm genuinely passionate about. I specialise in Riverside.fm productions and I stay up to date with every new feature, update, and tool the platform releases — so my clients always benefit from the latest the software has to offer.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            I'm an intermediate-level editor who knows what it takes to produce content that sounds and looks professional. I understand the frustration of not being able to find the right person for the job, which is exactly why I show up differently for my clients. Fast turnarounds, clear communication, and edits that actually match your vision — not just a generic template.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed font-medium text-white">
+                            I help podcasters stop stressing about production and start focusing on what they do best — showing up and having great conversations.
+                        </p>
+                    </div>
+                </div>
+                <!-- Policies -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Policies & Terms</h2>
+                    <div class="glass-panel p-8 rounded-3xl space-y-4">
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Turnaround</span>
+                            <span class="font-medium text-white text-right">24–48 hours</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Max Length</span>
+                            <span class="font-medium text-white text-right">2hrs 15min</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Overlength Fee</span>
+                            <span class="font-medium text-white text-right">$50</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Revisions</span>
+                            <span class="font-medium text-white text-right">1 free round</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Extra Revisions</span>
+                            <span class="font-medium text-white text-right">$25/round</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Revision Window</span>
+                            <span class="font-medium text-white text-right">Within 48hrs</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="text-slate-400">Late Fee</span>
+                            <span class="font-medium text-white text-right">$25 after 72hrs</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Monthly Billing</span>
+                            <span class="font-medium text-white text-right">Auto on the 1st</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="py-24 bg-white/[0.02]" id="portfolio">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold tracking-tight mb-4 text-white">My Work</h2>
+                <p class="text-slate-400 font-light">Recent edits and productions.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+                <div class="glass-panel rounded-2xl overflow-hidden aspect-video relative w-full">
+                    <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/8rnNKoERG-8" frameborder="0" allowfullscreen title="Podcast Portfolio Video 1"></iframe>
+                </div>
+                <div class="flex justify-center">
+                    <div class="glass-panel rounded-2xl overflow-hidden aspect-[9/16] relative w-full max-w-[300px]">
+                        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/kSk3256PeGk" frameborder="0" allowfullscreen title="Podcast Portfolio Video 2"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Booking -->
+    <section class="py-24 border-t border-white/5" id="contact">
+        <!-- Custom Availability Calendar -->
+        <div class="max-w-5xl mx-auto px-4 mb-24 fade-in-section opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Check Availability & Book a Slot</h2>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
+                    <span class="text-sm font-bold tracking-wide" id="status-text">✅ Accepting New Clients</span>
+                </div>
+            </div>
+
+            <!-- Booking Rules Reminder Strip -->
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-10 text-sm text-slate-300 bg-white/5 py-4 px-6 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-2"><span class="text-xl">⏱</span> Turnaround: 24–48 hours</div>
+                <div class="flex items-center gap-2"><span class="text-xl">⏳</span> Max recording: 2hrs 15min</div>
+                <div class="flex items-center gap-2"><span class="text-xl">🎙</span> 2 episodes per week per client</div>
+            </div>
+
+            <!-- Calendar Container -->
+            <div class="glass-panel p-3 sm:p-6 md:p-8 rounded-[2rem] relative bg-white/5">
+                <div id="edit-badge" class="hidden absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg shadow-primary/20 z-10">
+                    ✏️ Edit Mode Active
+                </div>
+
+                <!-- Calendar Header -->
+                <div class="flex justify-between items-center mb-4 md:mb-6">
+                    <button id="prev-month" aria-label="Previous Month" class="p-2 rounded-full hover:bg-white/10 transition-colors text-white">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <h3 id="current-month-year" class="text-xl md:text-2xl font-bold text-white" aria-live="polite"></h3>
+                    <button id="next-month" aria-label="Next Month" class="p-2 rounded-full hover:bg-white/10 transition-colors text-white">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                </div>
+
+                <!-- Days of Week -->
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 md:gap-4 mb-2 md:mb-4 text-center text-xs md:text-sm font-bold text-slate-400">
+                    <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div id="custom-calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2 md:gap-4">
+                    <!-- JS will populate this -->
+                </div>
+
+                <!-- Legend -->
+                <div class="mt-8 flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Available</div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Limited</div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> Booked</div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-800 border border-white/10"></span> Unavailable</div>
+                </div>
+
+                <button id="edit-toggle" aria-label="Admin Login" class="absolute bottom-4 right-4 text-slate-500 hover:text-white transition-colors p-2 text-xl" title="Admin Login">
+                    <span aria-hidden="true">🔒</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Time Slots Modal -->
+        <div id="time-slots-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+            <div class="glass-panel p-6 md:p-8 rounded-3xl max-w-lg w-full mx-4 transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto" id="time-slots-content">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-white" id="selected-date-title"></h3>
+                    <button id="close-time-slots" aria-label="Close Modal" class="text-slate-400 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">close</span>
+                    </button>
+                </div>
+                
+                <div id="time-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <!-- JS will populate this -->
+                </div>
+
+                <!-- Mini Booking Form -->
+                <div id="mini-booking-form" class="hidden border-t border-white/10 pt-6 mt-6">
+                    <h4 class="text-lg font-bold text-white mb-4">Request Slot: <span id="selected-time-display" class="text-primary"></span></h4>
+                    <form id="booking-request-form" class="space-y-4">
+                        <input type="text" id="b-name" required placeholder="Name" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        <input type="email" id="b-email" required placeholder="Email" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        <input type="text" id="b-podcast" required placeholder="Podcast Name" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        
+                        <select id="b-length" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all [&>option]:bg-background-dark">
+                            <option value="" disabled selected>Episode Length...</option>
+                            <option value="Under 30 mins">Under 30 mins</option>
+                            <option value="30–60 mins">30–60 mins</option>
+                            <option value="60–90 mins">60–90 mins</option>
+                            <option value="90–120 mins">90–120 mins</option>
+                        </select>
+
+                        <select id="b-package" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all [&>option]:bg-background-dark">
+                            <option value="" disabled selected>Select Package...</option>
+                            <option value="Free Trial">Free Trial</option>
+                            <option value="Per Episode ($150)">Per Episode ($150)</option>
+                            <option value="Weekly ($300)">Weekly ($300)</option>
+                            <option value="Monthly ($950)">Monthly ($950)</option>
+                        </select>
+
+                        <textarea id="b-message" rows="2" placeholder="Message (optional)" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all"></textarea>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
+                            Request This Slot
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="glass-panel rounded-[2rem] p-8 md:p-12 relative overflow-hidden" id="contact-form-container">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's Work Together</h2>
+                    <p class="text-slate-400">Fill out the form below to claim your free trial or start a package.</p>
+                </div>
+                
+                <form action="https://formsubmit.co/contact@nexushorizons.net" method="POST" class="space-y-6">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New Inquiry from NexusHorizons Portfolio">
+                    <input type="hidden" name="_template" value="table">
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Name</label>
+                            <input type="text" name="name" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Podcast Name</label>
+                            <input type="text" name="podcast_name" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Avg. Episode Length</label>
+                            <input type="text" name="episode_length" placeholder="e.g. 45 mins" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Interested Package</label>
+                        <select name="package" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all [&>option]:bg-background-dark">
+                            <option value="" disabled selected>Select an option...</option>
+                            <option value="free">Free Trial</option>
+                            <option value="per-episode">Per Episode ($150)</option>
+                            <option value="weekly">Weekly ($300)</option>
+                            <option value="monthly">Monthly ($950)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                        <textarea name="message" rows="4" required placeholder="Tell me about your podcast..." class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary focus:border-transparent transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
+                        Send Message
+                    </button>
+                    <p class="text-center text-xs text-slate-500 mt-4">Form submissions go to contact@nexushorizons.net.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="size-8 bg-gradient-to-br from-primary to-primary/50 rounded-lg flex items-center justify-center shadow-lg shadow-primary/20 relative overflow-hidden border border-white/10">
+                        <svg class="w-5 h-5 text-white relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-accent/20 blur-md"></div>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">Nexus<span class="text-primary/60">Horizons</span></span>
+                </div>
+                <div class="text-sm text-slate-500">
+                    &copy; <script>document.write(new Date().getFullYear())</script> NexusHorizons. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Audio Sync Button Logic
+        const playBtn = document.getElementById('play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const syncAudio = document.getElementById('sync-audio');
+
+        if(playBtn && playIcon && syncAudio) {
+            let playPromise;
+            playBtn.addEventListener('click', () => {
+                if (syncAudio.paused) {
+                    playPromise = syncAudio.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(_ => {
+                            playIcon.textContent = 'pause';
+                        }).catch(error => {
+                            console.error("Playback prevented:", error);
+                            playIcon.textContent = 'play_arrow';
+                        });
+                    } else {
+                        playIcon.textContent = 'pause';
+                    }
+                } else {
+                    if (playPromise !== undefined) {
+                        playPromise.then(_ => {
+                            syncAudio.pause();
+                            playIcon.textContent = 'play_arrow';
+                        }).catch(error => {
+                            console.error("Pause prevented:", error);
+                        });
+                    } else {
+                        syncAudio.pause();
+                        playIcon.textContent = 'play_arrow';
+                    }
+                }
+            });
+
+            syncAudio.addEventListener('ended', () => {
+                playIcon.textContent = 'play_arrow';
+            });
+        }
+
+        // Custom Calendar Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fade-in animation observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+            // Calendar State
+            let currentDate = new Date();
+            let isEditMode = false;
+            let selectedDateStr = null;
+            let selectedTimeSlot = null;
+            
+            // Load data from localStorage securely
+            let calendarData = {};
+            try {
+                const storedData = localStorage.getItem('nexusCalendarData');
+                if (storedData) {
+                    calendarData = JSON.parse(storedData);
+                }
+            } catch (e) {
+                console.error('Error parsing calendar data:', e);
+                calendarData = {};
+            }
+            
+            // Constants
+            const timeSlots = ['9:00 AM - 11:00 AM', '11:00 AM - 1:00 PM', '1:00 PM - 3:00 PM', '3:00 PM - 5:00 PM', '5:00 PM - 7:00 PM', '7:00 PM - 9:00 PM', '9:00 PM - 11:00 PM'];
+            const dateStates = ['available', 'booked', 'limited', 'unavailable'];
+            const timeStates = ['available', 'booked', 'limited', 'unavailable'];
+            
+            // DOM Elements
+            const grid = document.getElementById('custom-calendar-grid');
+            const monthYearDisplay = document.getElementById('current-month-year');
+            const prevBtn = document.getElementById('prev-month');
+            const nextBtn = document.getElementById('next-month');
+            const editToggle = document.getElementById('edit-toggle');
+            const editBadge = document.getElementById('edit-badge');
+            
+            // Modal Elements
+            const modal = document.getElementById('time-slots-modal');
+            const modalContent = document.getElementById('time-slots-content');
+            const closeBtn = document.getElementById('close-time-slots');
+            const dateTitle = document.getElementById('selected-date-title');
+            const timeGrid = document.getElementById('time-slots-grid');
+            const miniForm = document.getElementById('mini-booking-form');
+            const timeDisplay = document.getElementById('selected-time-display');
+            const bookingForm = document.getElementById('booking-request-form');
+
+            function getDaysInMonth(year, month) {
+                return new Date(year, month + 1, 0).getDate();
+            }
+
+            function getFirstDayOfMonth(year, month) {
+                let day = new Date(year, month, 1).getDay();
+                return day === 0 ? 6 : day - 1; // Adjust so Monday is 0, Sunday is 6
+            }
+
+            function formatDateKey(year, month, day) {
+                return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            }
+
+            function getDayState(dateKey, dayOfWeek) {
+                if (calendarData[dateKey] && calendarData[dateKey].state) {
+                    return calendarData[dateKey].state;
+                }
+                // Hardcoded booked dates
+                if ((dateKey >= '2026-03-26' && dateKey <= '2026-03-29') ||
+                    (dateKey >= '2026-04-06' && dateKey <= '2026-04-20')) {
+                    return 'booked';
+                }
+                return 'available'; // Every day is available by default
+            }
+
+            function renderCalendar() {
+                grid.innerHTML = '';
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+                
+                const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                monthYearDisplay.textContent = `${monthNames[month]} ${year}`;
+
+                const daysInMonth = getDaysInMonth(year, month);
+                const firstDay = getFirstDayOfMonth(year, month);
+                
+                const today = new Date();
+                const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+                // Empty cells before start of month
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'aspect-square';
+                    grid.appendChild(emptyCell);
+                }
+
+                // Days of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateKey = formatDateKey(year, month, day);
+                    const dayOfWeek = new Date(year, month, day).getDay();
+                    const isSunday = dayOfWeek === 0;
+                    
+                    const state = getDayState(dateKey, dayOfWeek);
+                    const isToday = isCurrentMonth && today.getDate() === day;
+
+                    const tile = document.createElement('div');
+                    tile.className = `aspect-square rounded-xl border relative flex flex-col items-center justify-center transition-all duration-300 group overflow-hidden ${isToday ? 'ring-2 ring-primary ring-offset-2 ring-offset-background-dark' : ''}`;
+                    
+                    // Apply styles based on state
+                    if (state === 'unavailable') {
+                        tile.classList.add('bg-black/40', 'border-white/5', 'backdrop-blur-sm', 'cursor-not-allowed');
+                        if (!isEditMode) tile.style.pointerEvents = 'none';
+                    } else if (state === 'booked') {
+                        tile.classList.add('bg-red-500/10', 'border-red-500/20', 'cursor-not-allowed');
+                        if (!isEditMode) tile.style.pointerEvents = 'none';
+                    } else if (state === 'limited') {
+                        tile.classList.add('bg-amber-500/10', 'border-amber-500/20', 'cursor-pointer', 'hover:bg-amber-500/20');
+                    } else {
+                        tile.classList.add('bg-emerald-500/10', 'border-emerald-500/20', 'cursor-pointer', 'hover:bg-emerald-500/20');
+                    }
+
+                    // Day Number
+                    const dayNum = document.createElement('span');
+                    dayNum.className = `text-sm sm:text-lg md:text-xl font-bold ${state === 'unavailable' ? 'text-slate-600' : 'text-white'}`;
+                    dayNum.textContent = day;
+                    tile.appendChild(dayNum);
+
+                    // Labels
+                    if (state === 'booked') {
+                        const label = document.createElement('span');
+                        label.className = 'text-[8px] sm:text-[10px] uppercase tracking-wider text-red-400 font-bold mt-0.5 sm:mt-1 scale-90 sm:scale-100';
+                        label.textContent = 'Booked';
+                        tile.appendChild(label);
+                    } else if (state === 'limited') {
+                        const label = document.createElement('span');
+                        label.className = 'text-[8px] sm:text-[10px] uppercase tracking-wider text-amber-400 font-bold mt-0.5 sm:mt-1 scale-90 sm:scale-100';
+                        label.textContent = '1 Slot';
+                        tile.appendChild(label);
+                    }
+
+                    // Edit Mode Dropdown
+                    if (isEditMode) {
+                        const select = document.createElement('select');
+                        select.className = 'absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10';
+                        dateStates.forEach(s => {
+                            const opt = document.createElement('option');
+                            opt.value = s;
+                            opt.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+                            if (s === state) opt.selected = true;
+                            select.appendChild(opt);
+                        });
+                        
+                        select.addEventListener('change', (e) => {
+                            if (!calendarData[dateKey]) calendarData[dateKey] = {};
+                            calendarData[dateKey].state = e.target.value;
+                            saveData();
+                            renderCalendar();
+                        });
+                        tile.appendChild(select);
+                        
+                        const editSlotsBtn = document.createElement('button');
+                        editSlotsBtn.className = 'absolute top-1 right-1 z-20 p-1 bg-black/50 rounded-md text-[10px] hover:bg-primary transition-colors';
+                        editSlotsBtn.textContent = '⚙️';
+                        editSlotsBtn.title = 'Edit Time Slots';
+                        editSlotsBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openTimeSlots(dateKey, `${monthNames[month]} ${day}, ${year}`, dayOfWeek);
+                        });
+                        tile.appendChild(editSlotsBtn);
+                    } else {
+                        // Normal Click Handler
+                        if (state === 'available' || state === 'limited') {
+                            tile.addEventListener('click', () => openTimeSlots(dateKey, `${monthNames[month]} ${day}, ${year}`, dayOfWeek));
+                        }
+                    }
+
+                    grid.appendChild(tile);
+                }
+                updateCapacity();
+            }
+
+            function openTimeSlots(dateKey, displayDate, dayOfWeek) {
+                selectedDateStr = dateKey;
+                dateTitle.textContent = displayDate;
+                miniForm.classList.add('hidden');
+                selectedTimeSlot = null;
+                
+                timeGrid.innerHTML = '';
+                
+                if (!calendarData[dateKey]) calendarData[dateKey] = { slots: {} };
+                const slotsData = calendarData[dateKey].slots || {};
+
+                timeSlots.forEach(time => {
+                    let state;
+                    if (slotsData[time]) {
+                        state = slotsData[time];
+                    } else {
+                        // Default slot logic
+                        state = 'available';
+                    }
+                    
+                    const btn = document.createElement('button');
+                    btn.className = `w-full py-4 px-4 rounded-xl border font-medium transition-all flex justify-between items-center group relative overflow-hidden`;
+                    
+                    if (state === 'unavailable') {
+                        btn.classList.add('bg-black/40', 'border-white/5', 'text-slate-500', 'cursor-not-allowed');
+                        if (!isEditMode) btn.style.pointerEvents = 'none';
+                        btn.innerHTML = `<span>${time}</span> <span class="text-sm font-bold">Unavailable</span>`;
+                    } else if (state === 'booked') {
+                        btn.classList.add('bg-red-500/10', 'border-red-500/20', 'text-red-400', 'cursor-not-allowed');
+                        if (!isEditMode) btn.style.pointerEvents = 'none';
+                        btn.innerHTML = `<span>${time}</span> <span class="text-sm font-bold">Booked</span>`;
+                    } else if (state === 'limited') {
+                        btn.classList.add('bg-amber-500/10', 'border-amber-500/20', 'text-amber-400', 'hover:bg-amber-500/20');
+                        btn.innerHTML = `<span>${time}</span> <span class="text-sm font-bold">Limited</span>`;
+                    } else {
+                        btn.classList.add('bg-emerald-500/10', 'border-emerald-500/20', 'text-emerald-400', 'hover:bg-emerald-500/20');
+                        btn.innerHTML = `<span>${time}</span> <span class="text-sm font-bold">Available</span>`;
+                    }
+
+                    if (isEditMode) {
+                        btn.addEventListener('click', () => {
+                            const nextStateIndex = (timeStates.indexOf(state) + 1) % timeStates.length;
+                            if (!calendarData[dateKey].slots) calendarData[dateKey].slots = {};
+                            calendarData[dateKey].slots[time] = timeStates[nextStateIndex];
+                            saveData();
+                            openTimeSlots(dateKey, displayDate, dayOfWeek); // re-render slots
+                        });
+                    } else {
+                        if (state !== 'booked') {
+                            btn.addEventListener('click', () => {
+                                // Remove active state from all
+                                Array.from(timeGrid.children).forEach(c => c.classList.remove('ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-background-dark'));
+                                // Add active state to clicked
+                                btn.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-background-dark');
+                                
+                                selectedTimeSlot = time;
+                                timeDisplay.textContent = time;
+                                miniForm.classList.remove('hidden');
+                                miniForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            });
+                        }
+                    }
+
+                    timeGrid.appendChild(btn);
+                });
+
+                modal.classList.remove('hidden');
+                void modal.offsetWidth; // trigger reflow
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+
+            function saveData() {
+                localStorage.setItem('nexusCalendarData', JSON.stringify(calendarData));
+                updateCapacity();
+            }
+
+            function updateCapacity() {
+                const statusText = document.getElementById('status-text');
+                if (statusText) {
+                    statusText.innerHTML = '✅ Accepting New Clients';
+                    statusText.parentElement.classList.replace('bg-red-500/10', 'bg-white/5');
+                    statusText.parentElement.classList.replace('border-red-500/20', 'border-white/10');
+                }
+            }
+
+            // Event Listeners
+            prevBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            editToggle.addEventListener('click', () => {
+                if (!isEditMode) {
+                    const pwd = prompt('Enter admin password to edit schedule:');
+                    if (pwd === 'Albeit142!') {
+                        isEditMode = true;
+                        editBadge.classList.remove('hidden');
+                        editToggle.innerHTML = '<span aria-hidden="true">🔓</span>';
+                        editToggle.classList.add('text-primary');
+                        renderCalendar();
+                    } else if (pwd !== null) {
+                        alert('Incorrect password');
+                    }
+                } else {
+                    isEditMode = false;
+                    editBadge.classList.add('hidden');
+                    editToggle.innerHTML = '<span aria-hidden="true">🔒</span>';
+                    editToggle.classList.remove('text-primary');
+                    renderCalendar();
+                }
+            });
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('b-name').value;
+                const email = document.getElementById('b-email').value;
+                const podcast = document.getElementById('b-podcast').value;
+                const length = document.getElementById('b-length').value;
+                const pkg = document.getElementById('b-package').value;
+                const msg = document.getElementById('b-message').value;
+                
+                const subject = encodeURIComponent(`Booking Request — ${dateTitle.textContent} ${selectedTimeSlot}`);
+                const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPodcast Name: ${podcast}\nEpisode Length: ${length}\nPackage: ${pkg}\n\nMessage:\n${msg}`);
+                
+                window.location.href = `mailto:contact@nexushorizons.net?subject=${subject}&body=${body}`;
+                closeModal();
+            });
+
+            // Initial Render
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>
